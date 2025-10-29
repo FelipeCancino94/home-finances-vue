@@ -31,21 +31,13 @@
         </q-card-actions>
       </q-card>
     </div>
-    <div>
-      <ul>
-        <li v-for="saving in savings" :key="saving.id">{{ saving.date }}</li>
-      </ul>
-    </div>
   </q-page>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import type { Todo, Meta, Savings } from 'components/models';
+import { ref } from 'vue';
+import type { Todo, Meta } from 'components/models';
 import ExampleComponent from 'components/ExampleComponent.vue';
-/* TEST USE SUPABASE */
-import { supabase } from '../utils/supabase'
-/* END TEST USE SUPABASE */
 
 const todos = ref<Todo[]>([
   {
@@ -74,23 +66,4 @@ const meta = ref<Meta>({
   totalCount: 1200,
 });
 
-/* TEST USE SUPABASE */
-const savings = ref(<Savings[]>([]))
-
-async function getSavings() {
-  const { data, error } = await supabase.from('Savings movements').select()
-  if (error) {
-    console.error('Error al obtener savings: ', error);
-    return;
-  }
-
-  savings.value = data ?? [];
-
-  console.log('Datos cargados correctamente: ', savings.value);
-}
-
-onMounted(async () => {
-   await getSavings()
-})
-/* END TEST USE SUPABASE */
 </script>
